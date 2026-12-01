@@ -48,8 +48,6 @@ Delta tables in catalog  (workspace.default.f1_2021_*)
 | File | Description |
 |---|---|
 | `F1_2021_Big_Data_Project.ipynb` | Databricks notebook: ingestion, cleaning, Delta tables, SQL analysis, ML (with outputs) |
-| `F1_2021_Season_Dashboard.lvdash.json` | Exported Databricks dashboard (can be imported into any Databricks workspace) |
-| `screenshots/` | Screenshots of every step |
 | `README.md` | This document |
 
 ## 5. Data ingestion
@@ -65,10 +63,6 @@ def read_csv(name):
             .csv(DATA_PATH + name + ".csv"))
 ```
 
-![Uploaded CSV files in the volume](screenshots/01_volume_files.png)
-
-![Row and column count of every table](screenshots/02_data_size.png)
-
 ## 6. Data cleaning & preparation
 
 - Converted the dataset's `\N` placeholders into real `null` values
@@ -77,8 +71,6 @@ def read_csv(name):
 - Joined `results` with `races`, `drivers`, `constructors` and `status` into one clean, analysis-ready table (**440 rows** = 22 races × 20 drivers)
 - Built round-by-round driver and constructor standings tables
 - Data-quality checks: schema, summary statistics and null counts per column
-
-![Cleaned 2021 results table](screenshots/03_clean_results.png)
 
 ## 7. Data storage – Delta tables
 
@@ -91,13 +83,9 @@ Four Delta tables were created in the catalog (`workspace.default`):
 | `f1_2021_team_standings` | Constructor championship standings after every round |
 | `f1_2021_laps` | Every lap time of the 2021 season |
 
-![Delta tables in the catalog](screenshots/04_delta_tables.png)
-
 ## 8. Notebook analysis
 
 The Delta table is loaded back with `spark.table("f1_2021_results")` and explored: schema (`printSchema`), summary statistics (`describe`), null counts per column and the distribution of race outcomes (finished, accident, engine failure, etc.).
-
-![Exploring the Delta table](screenshots/05_explore_table.png)
 
 ## 9. SQL analysis
 
@@ -123,12 +111,6 @@ GROUP BY round, race_name
 ORDER BY round;
 ```
 
-![Final driver standings](screenshots/06_driver_standings.png)
-
-![Wins and podiums](screenshots/07_wins_podiums.png)
-
-![DNFs per team](screenshots/08_dnfs.png)
-
 ## 10. Dashboard
 
 A Databricks AI/BI dashboard, **"F1 2021 Season Dashboard"**, was built on the Delta tables and published. It contains:
@@ -138,9 +120,7 @@ A Databricks AI/BI dashboard, **"F1 2021 Season Dashboard"**, was built on the D
 - **Filters:** *Driver* (multi-select) and *Team* (multi-select)
 - Clear titles for every chart and filter
 
-![Dashboard](screenshots/09_dashboard.png)
-
-![Dashboard filtered to Verstappen and Hamilton](screenshots/10_dashboard_filter_ver_ham.png)
+<img width="1652" height="967" alt="F1 2021 Season Dashboard" src="https://github.com/user-attachments/assets/1656275b-ed93-49f0-bacf-5d0fbc054cba" />
 
 ## 11. Bonus – Machine learning (PySpark MLlib)
 
@@ -149,8 +129,6 @@ A **linear regression** model predicts a driver's finishing position from their 
 - Pipeline: `VectorAssembler` → `LinearRegression` → `RegressionEvaluator` (RMSE, R²)
 - The output table compares the actual average finish with the predicted finish for every grid position.
 - **Insight:** the model shows a clear positive relationship – starting further back means finishing further back on average – but the error (RMSE) shows that race events (crashes, strategy, safety cars, reliability) still make a big difference.
-
-![ML results](screenshots/11_ml_results.png)
 
 ## 12. Key findings
 
@@ -164,6 +142,4 @@ A **linear regression** model predicts a driver's finishing position from their 
 
 1. Download the Kaggle dataset and upload the 9 CSV files to a Unity Catalog volume `workspace.default.f1_data`.
 2. Import `F1_2021_Big_Data_Project.ipynb` into Databricks and click **Run all** (serverless compute).
-3. Import `F1_2021_Season_Dashboard.lvdash.json` via **Dashboards → Create → Import dashboard from file**.
-4. <img width="1652" height="967" alt="image" src="https://github.com/user-attachments/assets/1656275b-ed93-49f0-bacf-5d0fbc054cba" />
-
+3. Create an AI/BI dashboard on the `f1_2021_*` Delta tables (line chart of points by round, bar chart of constructor points, Driver and Team filters).
