@@ -165,3 +165,5 @@ A **linear regression** model predicts a driver's finishing position from their 
 1. Download the Kaggle dataset and upload the 9 CSV files to a Unity Catalog volume `workspace.default.f1_data`.
 2. Import `F1_2021_Big_Data_Project.ipynb` into Databricks and click **Run all** (serverless compute).
 3. Import `F1_2021_Season_Dashboard.lvdash.json` via **Dashboards → Create → Import dashboard from file**.
+4. <img width="1652" height="967" alt="image" src="https://github.com/user-attachments/assets/1656275b-ed93-49f0-bacf-5d0fbc054cba" />
+
